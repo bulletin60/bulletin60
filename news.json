@@ -148,5 +148,27 @@
   "image": "images/school-shiter-chuti.jpg",
   "caption": "নমুনা ছবি",
   "caption_en": "Sample image"
+ },
+ {
+  "slug": "news-mxgil4m4",
+  "title": "My news",
+  "cat": "national",
+  "summary": "Everything",
+  "body": [
+   "Everything"
+  ],
+  "title_en": "",
+  "summary_en": "",
+  "body_en": [],
+  "image": "images/news-mxgil4m4-mxgil4md.jpg",
+  "caption": "Nothing",
+  "caption_en": "",
+  "source": {
+   "name": "Shesh Alo",
+   "url": "https://facebook.com"
+  },
+  "published": true,
+  "created": "2026-12-09T19:21:44.860Z",
+  "updated": "2026-12-09T19:21:47.724Z"
  }
 ]
