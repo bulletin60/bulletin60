@@ -1,0 +1,58 @@
+/* admin panel — same fonts and red as the site, calmer */
+.adm{background:light-dark(#f5f5fa,#0c0d1e)}
+.awrap{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
+.atop{background:linear-gradient(120deg,var(--brand),var(--brand2));overflow:hidden;color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.atop .awrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+.abrand{display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.abrand .tagadm{font:600 12px/1 "Anek Bangla","Hind Siliguri",sans-serif;background:#fff;color:var(--brand);padding:5px 9px;border-radius:999px}
+.anav{display:flex;align-items:center;gap:6px}
+.ibtn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;cursor:pointer;text-decoration:none;transition:background .2s}
+.ibtn:hover{background:rgba(255,255,255,.16)}
+.ibtn svg{width:18px;height:18px}
+.amain{padding-top:24px;padding-bottom:60px}
+.flash{padding:12px 16px;border-radius:12px;margin-bottom:12px;font-weight:600}
+.flash.ok{background:color-mix(in srgb,#2f9e44 15%,transparent);color:light-dark(#1f6f30,#8ce99a)}
+.flash.err{background:color-mix(in srgb,#e63946 15%,transparent);color:light-dark(#b02a37,#ffa8a8)}
+.ahead2{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ahead2 h1{font-size:clamp(26px,5vw,34px)}
+.sub{margin:4px 0 0;color:var(--mute);font-size:15px}
+.backl{color:var(--btxt);font-weight:600;text-decoration:none;display:inline-block;margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--brand);color:#fff;font:600 16px "Anek Bangla","Hind Siliguri",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,28px)}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:16px/1.5 "Anek Bangla","Hind Siliguri",sans-serif;color:var(--ink);background:var(--bg);border:1px solid light-dark(#d4d4d4,#333);border-radius:10px;padding:10px 12px;min-height:46px}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btxt);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+label{display:block;font-weight:600;margin-bottom:16px;position:relative}
+label small{font-weight:400;color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+.count{position:absolute;right:4px;bottom:-20px;font-size:12px;font-weight:400;color:var(--mute)}
+.check{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.check input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--brand)}
+.formacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.login{max-width:420px;margin:40px auto}
+.login h1{font-size:28px;margin-bottom:18px}
+.login .btn{width:100%}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters input{flex:1 1 240px;margin:0}
+.filters select{flex:0 1 160px;margin:0}
+.alist{list-style:none;margin:0;padding:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.alist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;border-left:4px solid var(--c)}
+.alist li+li{border-top:1px solid var(--line)}
+.alist .none{border-left:0;color:var(--mute);display:block;text-align:center}
+.atitle{font:600 18px/1.4 "Anek Bangla",sans-serif;text-decoration:none}
+.atitle:hover{color:var(--c)}
+.ainfo p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.pill{font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb,#2f9e44 15%,transparent);color:light-dark(#1f6f30,#8ce99a)}
+.pill.dr{background:color-mix(in srgb,#868e96 20%,transparent);color:var(--mute)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts form{margin:0}
+.mini{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "Anek Bangla","Hind Siliguri",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.mini:hover{border-color:var(--ink)}
+.mini.red{color:#c92a2a;border-color:color-mix(in srgb,#c92a2a 35%,transparent)}
+@media(max-width:700px){.alist li{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}}
+.atop::before{content:"";position:absolute;inset:0;background:var(--art-h) 0 50%/auto 56px repeat-x;opacity:.13;pointer-events:none}
+.atop .awrap{position:relative}

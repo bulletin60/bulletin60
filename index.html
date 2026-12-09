@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>অ্যাডমিন | বুলেটিন.৬০</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+[hidden]{display:none!important}
+.help{font-size:14px;color:var(--mute);background:var(--tint);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.help ol{margin:6px 0 0;padding-left:20px}
+.busy{opacity:.6;pointer-events:none}
+.tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.tab{min-height:44px;padding:0 18px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:600 16px "Anek Bangla","Hind Siliguri",sans-serif;cursor:pointer}
+.tab.on{color:var(--btxt);border-color:var(--btxt)}
+.tab small{font-weight:400}
+.imgbox{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+@media(max-width:600px){.imgbox{grid-template-columns:minmax(0,1fr)}}
+.prev{aspect-ratio:16/9;border-radius:12px;background:var(--tint) center/cover no-repeat;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center}
+.prev.has{border-style:solid;color:transparent}
+.imgbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;min-height:0}
+.newcat{background:var(--tint);border-radius:12px;padding:14px 14px 2px;margin:-6px 0 16px}
+.seg{display:flex;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:4px;padding:4px;border-radius:14px;background:var(--tint);border:1px solid var(--line);margin:0 0 18px}
+.seg button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:none;color:var(--mute);font:600 16px "Anek Bangla","Hind Siliguri",sans-serif;cursor:pointer}
+.seg button.on{background:var(--bg);color:var(--btxt);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.catform{margin-bottom:16px}
+.plabel{margin:0 0 8px;font-weight:600}
+.cpicker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.cchip{margin:0;font-weight:500;position:relative;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Anek Bangla","Hind Siliguri",sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.cchip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cchip.noc::before{display:none}
+.cchip:hover{border-color:var(--c)}
+.cchip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;min-height:0}
+.cchip.on,.cchip:has(input:checked){background:var(--c);border-color:var(--c);color:#fff}
+.cchip.on::before,.cchip:has(input:checked)::before{background:#fff}
+.cchip:has(input:focus-visible){outline:3px solid var(--btxt);outline-offset:2px}
+.cchip small{opacity:.75}
+#editCats,#delCats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#editCats .cchip,#delCats .cchip{flex:none}
+.bulk{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;min-height:44px}
+.bulk .check{margin:0}
+.bulkacts{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;width:100%;padding:12px 14px;border-radius:12px;background:var(--tint);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.bulkacts #selCount{font-weight:600;color:var(--ink)}
+#bulkMove{display:inline-flex;align-items:center;gap:8px}
+#bulkMove[hidden]{display:none}
+.bulkacts select{width:auto;min-height:38px;margin:0;padding:4px 10px;font-size:14px}
+.cpick{display:flex;align-items:flex-start;gap:12px}
+.cpick input{width:22px;height:22px;min-height:0;margin:4px 0 0;accent-color:var(--brand);flex:none;cursor:pointer}
+.alist li.sel{background:color-mix(in srgb,var(--c) 7%,transparent)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);vertical-align:-2px;margin-right:8px}
+.movebox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.movebox select{width:auto;min-height:38px;margin:0;padding:4px 10px;font-size:14px}
+.sect{font:700 18px "Anek Bangla",sans-serif;margin:8px 0 12px}
+</style>
+</head>
+<body class="adm">
+<header class="atop"><div class="awrap">
+  <a class="abrand" href="./"><img class="wmi" src="../images/logo-bn.png" alt="বুলেটিন.৬০" width="106" height="30" style="height:30px"><span class="tagadm">অ্যাডমিন</span></a>
+  <nav class="anav">
+    <a class="ibtn" href="../" target="_blank" rel="noopener" id="siteLink" hidden title="সাইট দেখুন" aria-label="সাইট দেখুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    <button class="ibtn" id="themeBtn" type="button" title="লাইট/ডার্ক মোড" aria-label="লাইট/ডার্ক মোড"><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button>
+    <button class="ibtn" id="logout" type="button" hidden title="লগআউট" aria-label="লগআউট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg></button>
+  </nav>
+</div></header>
+
+<main class="awrap amain">
+  <nav class="seg" id="mainNav" aria-label="অংশ" hidden>
+    <button type="button" data-go="vForm">+ নতুন খবর</button>
+    <button type="button" data-go="vList">সম্পাদনা</button>
+    <button type="button" data-go="vDel">ডিলিট</button>
+    <button type="button" data-go="vCats">বিভাগ</button>
+  </nav>
+  <div id="msg"></div>
+
+  <section id="vLogin" hidden>
+    <form class="card login" id="loginForm" style="max-width:520px">
+      <h1>অ্যাডমিন লগইন</h1>
+      <div class="help">GitHub টোকেন দিয়ে লগইন হয়। টোকেন শুধু এই ব্রাউজারে থাকে, শুধু GitHub-এ পাঠানো হয়।
+        <ol>
+          <li>GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token</li>
+          <li>Repository access: শুধু এই সাইটের রিপোজিটরি</li>
+          <li>Permissions → Contents: <b>Read and write</b></li>
+        </ol>
+      </div>
+      <label>GitHub ইউজারনেম<input id="fOwner" required autocomplete="username" placeholder="যেমন: reazul"></label>
+      <label>রিপোজিটরির নাম<input id="fRepo" required placeholder="যেমন: bulletin60"></label>
+      <label>ব্রাঞ্চ<input id="fBranch" value="main" required></label>
+      <label>টোকেন<input id="fToken" type="password" required autocomplete="current-password" placeholder="github_pat_..."></label>
+      <button class="btn">লগইন করুন</button>
+    </form>
+  </section>
+
+  <section id="vList" hidden>
+    <div class="ahead2">
+      <div><h1>খবর সম্পাদনা</h1><p class="sub" id="stats"></p></div>
+    </div>
+    <p class="plabel">বিভাগ বাছাই করুন</p>
+    <div class="cpicker" id="editCats"></div>
+    <div class="filters">
+      <input id="q" placeholder="শিরোনাম বা সারসংক্ষেপে খুঁজুন" aria-label="খুঁজুন">
+      <select id="st" aria-label="অবস্থা"><option value="">সব অবস্থা</option><option value="1">প্রকাশিত</option><option value="0">খসড়া</option></select>
+    </div>
+    <ul class="alist" id="alist"></ul>
+  </section>
+
+  <section id="vDel" hidden>
+    <div class="ahead2"><div><h1>খবর ডিলিট</h1><p class="sub" id="dstats"></p></div></div>
+    <p class="plabel">বিভাগ বাছাই করুন</p>
+    <div class="cpicker" id="delCats"></div>
+    <div class="filters"><input id="dq" placeholder="শিরোনামে খুঁজুন" aria-label="খুঁজুন"></div>
+    <div class="bulk">
+      <label class="check selall"><input type="checkbox" id="dAll"> সব বাছাই করুন</label>
+      <div class="bulkacts" id="dActs" hidden>
+        <span id="dCount"></span>
+        <button class="mini red" type="button" id="dDel">নির্বাচিত খবর ডিলিট করুন</button>
+      </div>
+    </div>
+    <ul class="alist" id="dlist"></ul>
+  </section>
+
+  <section id="vCats" hidden>
+    <div class="ahead2">
+      <div><h1>বিভাগ</h1><p class="sub" id="cstats"></p></div>
+      <button class="btn" id="newCatBtn" type="button">+ নতুন বিভাগ</button>
+    </div>
+    <form class="card catform" id="catForm" hidden>
+      <p class="sect" id="catFormTitle">নতুন বিভাগ</p>
+      <div class="two">
+        <label>বাংলা নাম *<input name="cbn" placeholder="যেমন: কৃষি"></label>
+        <label>English name *<input name="cen" placeholder="e.g. Agriculture" lang="en"></label>
+      </div>
+      <label>রং<input name="ccolor" type="color" value="#2f9e44" style="max-width:120px;padding:4px"></label>
+      <div class="formacts"><button class="btn">সংরক্ষণ করুন</button><button class="btn ghost" type="button" id="catCancel">বাতিল</button></div>
+    </form>
+    <div class="bulk" id="bulk">
+      <label class="check selall"><input type="checkbox" id="selAll"> সব বাছাই করুন</label>
+      <div class="bulkacts" id="bulkActs" hidden>
+        <span id="selCount"></span>
+        <span id="bulkMove" hidden>খবরগুলো সরান: <select id="bulkTo" aria-label="খবর কোন বিভাগে যাবে"></select></span>
+        <button class="mini red" type="button" id="bulkDel">নির্বাচিত বিভাগ মুছুন</button>
+      </div>
+    </div>
+    <ul class="alist" id="clist"></ul>
+  </section>
+
+  <section id="vForm" hidden>
+    <div class="ahead2"><div><a class="backl" href="#" id="back" hidden>← সম্পাদনার তালিকা</a><h1 id="fTitle">নতুন খবর আপলোড</h1></div></div>
+    <form class="card nform" id="newsForm" novalidate>
+      <p class="sect">ছবি</p>
+      <div class="imgbox">
+        <div class="prev" id="prev">কোনো ছবি নেই</div>
+        <div>
+          <div class="imgbtns">
+            <span class="btn ghost file">ছবি বাছাই করুন<input type="file" id="imgIn" accept="image/*"></span>
+            <button class="btn ghost" type="button" id="imgDel" hidden>ছবি সরান</button>
+          </div>
+          <p class="sub">যেকোনো ছবি দিন — নিজে থেকে ছোট হয়ে যাবে (চওড়া সর্বোচ্চ ১২০০px)। ফেসবুকে শেয়ারের জন্য চওড়া ছবি (যেমন ১২০০×৬৩০) সবচেয়ে ভালো দেখায়।</p>
+        </div>
+      </div>
+
+      <p class="plabel">বিভাগ বাছাই করুন *</p>
+      <div class="cpicker" id="formCats" role="radiogroup" aria-label="বিভাগ"></div>
+      <div class="newcat" id="newcat" hidden>
+        <div class="two">
+          <label>নতুন বিভাগ (বাংলা) *<input name="ncBn" placeholder="যেমন: কৃষি"></label>
+          <label>New category (English) *<input name="ncEn" placeholder="e.g. Agriculture"></label>
+        </div>
+        <label>রং<input name="ncColor" type="color" value="#2f9e44" style="max-width:120px;padding:4px"></label>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab on" type="button" data-tab="bn">বাংলা *</button>
+        <button class="tab" type="button" data-tab="en">English <small>(ঐচ্ছিক)</small></button>
+      </div>
+      <div data-pane="bn">
+        <label>শিরোনাম *<input name="title" maxlength="200"></label>
+        <label>সারসংক্ষেপ * <small>হোমপেজে শিরোনামের নিচে দেখাবে</small>
+          <textarea name="summary" rows="2" maxlength="220" data-count></textarea><span class="count"></span></label>
+        <label>মূল খবর * <small>প্রতিটি অনুচ্ছেদের মাঝে একটি ফাঁকা লাইন দিন</small>
+          <textarea name="body" rows="8"></textarea></label>
+        <label>ছবির ক্যাপশন<input name="caption" placeholder="ছবির নিচে ছোট করে লেখা থাকবে"></label>
+      </div>
+      <div data-pane="en" hidden>
+        <p class="sub" style="margin-top:0">English অংশ পূরণ করলে খবরটা সাইটের English সংস্করণেও দেখাবে। খালি রাখলে শুধু বাংলায় থাকবে।</p>
+        <label>Title<input name="title_en" maxlength="200" lang="en"></label>
+        <label>Summary<textarea name="summary_en" rows="2" maxlength="220" data-count lang="en"></textarea><span class="count"></span></label>
+        <label>Story <small>blank line between paragraphs</small><textarea name="body_en" rows="8" lang="en"></textarea></label>
+        <label>Image caption<input name="caption_en" lang="en"></label>
+      </div>
+
+      <label>লিংকের নাম (ইংরেজিতে, ঐচ্ছিক) <small>যেমন: dhaka-metro-rail</small>
+        <input name="slug" pattern="[A-Za-z0-9\- ]*"></label>
+      <div class="two">
+        <label>সূত্রের নাম *<input name="sname" placeholder="যেমন: প্রথম আলো"></label>
+        <label>সূত্রের লিংক *<input name="surl" type="url" placeholder="https://..."></label>
+      </div>
+      <label class="check"><input type="checkbox" name="published" checked> এখনই প্রকাশ করুন <small>(না দিলে খসড়া থাকবে)</small></label>
+      <div class="formacts">
+        <button class="btn" id="saveBtn">আপলোড করুন</button>
+        <button class="btn ghost" type="button" id="cancel">বাতিল</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn=v=>String(v).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const M=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const fmt=iso=>{const d=new Date(iso);return bn(`${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}, ${d.getHours()%12||12}:${String(d.getMinutes()).padStart(2,"0")}`)};
+const paras=s=>s.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80);
+
+// থিম
+$("#themeBtn").addEventListener("click",()=>{const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}});
+
+let cfg=null,news=[],cats=[],sha={},editing=null,newImg=null,dropImg=false;
+try{cfg=JSON.parse(localStorage.getItem("sk-admin")||"null")}catch(e){}
+const catOf=s=>cats.find(c=>c.slug===s)||{slug:s,bn:s,en:s,color:"#25287a"};
+
+function flash(text,kind="ok"){$("#msg").innerHTML=`<div class="flash ${kind}">${esc(text)}</div>`;scrollTo(0,0)}
+function show(v,tab){
+  for(const id of["vLogin","vList","vForm","vCats","vDel"])$("#"+id).hidden=id!==v;
+  const out=v==="vLogin";$("#logout").hidden=$("#siteLink").hidden=$("#mainNav").hidden=out;
+  for(const b of document.querySelectorAll("#mainNav [data-go]"))b.classList.toggle("on",b.dataset.go===(tab||v));
+}
+// বিভাগ বাছাইয়ের চিপ (সম্পাদনা ও ডিলিট তালিকার জন্য)
+let editCat="",delCat="";
+function chipRow(el,cur){
+  const cnt=s=>news.filter(n=>n.cat===s).length;
+  el.innerHTML=`<button type="button" class="cchip noc${cur?"":" on"}" style="--c:var(--brand)" data-c="">সব <small>${bn(news.length)}</small></button>`+
+    cats.map(c=>`<button type="button" class="cchip${c.slug===cur?" on":""}" style="--c:${esc(c.color)}" data-c="${esc(c.slug)}">${esc(c.bn)} <small>${bn(cnt(c.slug))}</small></button>`).join("");
+}
+
+// ---- GitHub API ----
+const url=p=>`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${p}`;
+const H=()=>({Authorization:`Bearer ${cfg.token}`,Accept:"application/vnd.github+json"});
+const dec=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+const b64bytes=b=>{let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
+const enc=str=>b64bytes(new TextEncoder().encode(str));
+
+async function getJSON(p){
+  const r=await fetch(url(p)+`?ref=${encodeURIComponent(cfg.branch)}`,{cache:"no-store",headers:H()});
+  if(r.status===401)throw new Error("টোকেন সঠিক নয় বা মেয়াদ শেষ।");
+  if(r.status===404)throw new Error(`${p} পাওয়া যায়নি। ইউজারনেম, রিপো আর ব্রাঞ্চ দেখুন।`);
+  if(!r.ok)throw new Error("GitHub থেকে তথ্য আনা যায়নি ("+r.status+")।");
+  const j=await r.json();sha[p]=j.sha;return JSON.parse(dec(j.content));
+}
+async function put(p,b64,msg){
+  const body={message:msg,branch:cfg.branch,content:b64};if(sha[p])body.sha=sha[p];
+  const r=await fetch(url(p),{method:"PUT",headers:H(),body:JSON.stringify(body)});
+  if(r.status===409||r.status===422)throw new Error("এর মধ্যে অন্য কোথাও থেকে ফাইল বদলেছে। তালিকা নতুন করে আনা হলো, আবার চেষ্টা করুন।");
+  if(r.status===403||r.status===401)throw new Error("টোকেনে লেখার অনুমতি নেই (Contents: Read and write দিন)।");
+  if(!r.ok)throw new Error("সংরক্ষণ করা যায়নি ("+r.status+")।");
+  sha[p]=(await r.json()).content.sha;
+}
+async function del(p,msg){
+  try{
+    const g=await fetch(url(p)+`?ref=${encodeURIComponent(cfg.branch)}`,{cache:"no-store",headers:H()});if(!g.ok)return;
+    const s=(await g.json()).sha;
+    await fetch(url(p),{method:"DELETE",headers:H(),body:JSON.stringify({message:msg,branch:cfg.branch,sha:s})});
+  }catch(e){}
+}
+async function load(){news=await getJSON("news.json");cats=await getJSON("categories.json")}
+const saveNews=m=>put("news.json",enc(JSON.stringify(news,null,1)+"\n"),m);
+const saveCats=m=>put("categories.json",enc(JSON.stringify(cats,null,1)+"\n"),m);
+
+// ---- লগইন ----
+$("#loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  cfg={owner:$("#fOwner").value.trim(),repo:$("#fRepo").value.trim(),branch:$("#fBranch").value.trim()||"main",token:$("#fToken").value.trim()};
+  const f=e.target;f.classList.add("busy");
+  try{await load();try{localStorage.setItem("sk-admin",JSON.stringify(cfg))}catch(_){}$("#msg").innerHTML="";renderList();show("vList")}
+  catch(err){flash(err.message,"err");cfg=null}
+  finally{f.classList.remove("busy")}
+});
+$("#logout").addEventListener("click",()=>{try{localStorage.removeItem("sk-admin")}catch(_){}cfg=null;$("#fToken").value="";$("#msg").innerHTML="";show("vLogin")});
+
+// ---- তালিকা ----
+function renderList(){
+  if(editCat&&!cats.some(c=>c.slug===editCat))editCat="";
+  chipRow($("#editCats"),editCat);
+  const q=$("#q").value.trim(),st=$("#st").value;
+  const pub=news.filter(n=>n.published!==false).length;
+  $("#stats").textContent=`মোট ${bn(news.length)}টি · প্রকাশিত ${bn(pub)} · খসড়া ${bn(news.length-pub)}`;
+  const rows=news.map((n,i)=>({n,i})).filter(({n})=>(!q||n.title.includes(q)||n.summary.includes(q)||(n.title_en||"").toLowerCase().includes(q.toLowerCase()))&&(st===""||(st==="1")===(n.published!==false))&&(!editCat||n.cat===editCat))
+    .sort((a,b)=>(b.n.created||"").localeCompare(a.n.created||""));
+  $("#alist").innerHTML=rows.length?rows.map(({n,i})=>{const c=catOf(n.cat);return`
+  <li style="--c:${esc(c.color)}">
+    <div class="ainfo">
+      <div class="meta"><span class="cat">${esc(c.bn)}</span><i></i><span>${n.created?fmt(n.created):""}</span>
+        ${n.published!==false?'<span class="pill ok">প্রকাশিত</span>':'<span class="pill dr">খসড়া</span>'}
+        ${n.title_en?'<span class="pill dr">EN</span>':""}${n.image?'<span class="pill dr">ছবি</span>':""}</div>
+      <a class="atitle" href="#" data-edit="${i}">${esc(n.title)}</a>
+      <p>${esc(n.summary)}</p>
+    </div>
+    <div class="acts">
+      ${n.published!==false?`<a class="mini" href="../news/${encodeURIComponent(n.slug)}.html" target="_blank" rel="noopener">দেখুন</a>`:""}
+      <button class="mini" data-edit="${i}">এডিট</button>
+      <button class="mini" data-toggle="${i}">${n.published!==false?"খসড়া করুন":"প্রকাশ করুন"}</button>
+    </div>
+  </li>`}).join(""):'<li class="none">এই বিভাগে কোনো খবর পাওয়া যায়নি।</li>';
+}
+$("#editCats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;editCat=b.dataset.c;renderList()});
+$("#q").addEventListener("input",renderList);$("#st").addEventListener("change",renderList);
+
+async function act(fn,msg,ok){
+  document.body.classList.add("busy");
+  try{await fn();await saveNews(msg);renderList();flash(ok+" সাইটে আসতে ১–২ মিনিট লাগবে।")}
+  catch(err){flash(err.message,"err");try{await load()}catch(_){}renderList()}
+  finally{document.body.classList.remove("busy")}
+}
+$("#alist").addEventListener("click",e=>{
+  const t=e.target.closest("[data-edit],[data-toggle]");if(!t)return;e.preventDefault();
+  if(t.dataset.edit)return openForm(+t.dataset.edit);
+  if(t.dataset.toggle){const n=news[+t.dataset.toggle];
+    return act(()=>{n.published=n.published===false},`${n.published===false?"প্রকাশ":"খসড়া"}: ${n.title}`,"অবস্থা বদলানো হয়েছে।")}
+});
+
+// ---- ডিলিট ----
+const dPicked=new Set();
+function delRows(){const q=$("#dq").value.trim();
+  return news.filter(n=>(!delCat||n.cat===delCat)&&(!q||n.title.includes(q)||(n.title_en||"").toLowerCase().includes(q.toLowerCase())))
+    .sort((a,b)=>(b.created||"").localeCompare(a.created||""))}
+function renderDel(){
+  if(delCat&&!cats.some(c=>c.slug===delCat))delCat="";
+  for(const k of[...dPicked])if(!news.some(n=>n.slug===k))dPicked.delete(k);
+  chipRow($("#delCats"),delCat);
+  $("#dstats").textContent=`মোট ${bn(news.length)}টি খবর`;
+  const rows=delRows();
+  $("#dlist").innerHTML=rows.length?rows.map(n=>{const c=catOf(n.cat);return`
+  <li style="--c:${esc(c.color)}" class="${dPicked.has(n.slug)?"sel":""}">
+    <label class="ainfo cpick">
+      <input type="checkbox" data-dpick="${esc(n.slug)}" ${dPicked.has(n.slug)?"checked":""}>
+      <span>
+        <span class="meta"><span class="cat">${esc(c.bn)}</span><i></i><span>${n.created?fmt(n.created):""}</span>
+          ${n.published!==false?'<span class="pill ok">প্রকাশিত</span>':'<span class="pill dr">খসড়া</span>'}</span>
+        <span class="atitle" style="display:block">${esc(n.title)}</span>
+      </span>
+    </label>
+  </li>`}).join(""):'<li class="none">এই বিভাগে কোনো খবর নেই।</li>';
+  updDel();
+}
+function updDel(){
+  const rows=delRows(),n=dPicked.size,inView=rows.filter(r=>dPicked.has(r.slug)).length;
+  $("#dActs").hidden=!n;$("#dCount").textContent=`${bn(n)}টি খবর বাছাই করা`;
+  $("#dAll").checked=rows.length>0&&inView===rows.length;$("#dAll").indeterminate=inView>0&&inView<rows.length;
+  const b=$("#dDel");delete b.dataset.sure;b.textContent="নির্বাচিত খবর ডিলিট করুন";
+}
+$("#delCats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;delCat=b.dataset.c;renderDel()});
+$("#dq").addEventListener("input",renderDel);
+$("#dlist").addEventListener("change",e=>{const c=e.target.closest("[data-dpick]");if(!c)return;
+  c.checked?dPicked.add(c.dataset.dpick):dPicked.delete(c.dataset.dpick);c.closest("li").classList.toggle("sel",c.checked);updDel()});
+$("#dAll").addEventListener("change",e=>{for(const r of delRows())e.target.checked?dPicked.add(r.slug):dPicked.delete(r.slug);renderDel()});
+$("#dDel").addEventListener("click",async()=>{
+  const b=$("#dDel"),sel=news.filter(n=>dPicked.has(n.slug));if(!sel.length)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`নিশ্চিত? ${bn(sel.length)}টি খবর মুছে যাবে — আবার চাপুন`;
+    setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent="নির্বাচিত খবর ডিলিট করুন"}},5000);return}
+  document.body.classList.add("busy");
+  try{
+    for(const n of sel)news.splice(news.indexOf(n),1);
+    await saveNews(sel.length===1?`মুছে ফেলা: ${sel[0].title}`:`${sel.length}টি খবর মুছে ফেলা`);
+    for(const n of sel)if(n.image)await del(n.image,"ছবি মুছে ফেলা: "+n.slug);
+    dPicked.clear();renderDel();flash(`${bn(sel.length)}টি খবর ডিলিট করা হয়েছে। সাইট থেকে সরতে ১–২ মিনিট লাগবে।`);
+  }catch(err){flash(err.message,"err");try{await load()}catch(_){}renderDel()}
+  finally{document.body.classList.remove("busy")}
+});
+
+// ---- ফর্ম ----
+const F=$("#newsForm"),E=F.elements;
+for(const tb of document.querySelectorAll(".tab"))tb.addEventListener("click",()=>{
+  for(const x of document.querySelectorAll(".tab"))x.classList.toggle("on",x===tb);
+  for(const p of document.querySelectorAll("[data-pane]"))p.hidden=p.dataset.pane!==tb.dataset.tab;
+});
+function counts(){for(const t of F.querySelectorAll("[data-count]"))t.parentElement.querySelector(".count").textContent=bn(t.value.length)+" / "+bn(t.maxLength)}
+for(const t of F.querySelectorAll("[data-count]"))t.addEventListener("input",counts);
+
+function fillCats(cur){
+  $("#formCats").innerHTML=cats.map(c=>`<label class="cchip" style="--c:${esc(c.color)}"><input type="radio" name="cat" value="${esc(c.slug)}" ${c.slug===cur?"checked":""}>${esc(c.bn)}</label>`).join("")
+    +'<label class="cchip noc" style="--c:var(--brand)"><input type="radio" name="cat" value="__new">+ নতুন বিভাগ</label>';
+  $("#newcat").hidden=true;
+}
+$("#formCats").addEventListener("change",()=>{$("#newcat").hidden=(F.querySelector("input[name=cat]:checked")||{}).value!=="__new"});
+
+function setPrev(src){const p=$("#prev");if(src){p.style.backgroundImage=`url("${src}")`;p.classList.add("has");p.textContent=""}
+  else{p.style.backgroundImage="";p.classList.remove("has");p.textContent="কোনো ছবি নেই"}$("#imgDel").hidden=!src}
+
+// ছবি ছোট করে WebP বানানো
+async function shrink(file){
+  const bmp=await createImageBitmap(file);
+  const scale=Math.min(1,1200/bmp.width),w=Math.round(bmp.width*scale),h=Math.round(bmp.height*scale);
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(bmp,0,0,w,h);
+  // JPEG: ফেসবুক/হোয়াটসঅ্যাপ শেয়ারে সব জায়গায় ঠিকমতো ছবি দেখায়
+  const ctx=cv.getContext("2d");ctx.globalCompositeOperation="destination-over";ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
+  const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.85)),ext="jpg";
+  return{blob,ext};
+}
+$("#imgIn").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!f.type.startsWith("image/"))return flash("শুধু ছবির ফাইল দিন।","err");
+  try{newImg=await shrink(f);dropImg=false;setPrev(URL.createObjectURL(newImg.blob))}
+  catch(err){flash("এই ছবিটা পড়া যায়নি, অন্য ছবি দিন।","err")}
+  e.target.value="";
+});
+$("#imgDel").addEventListener("click",()=>{newImg=null;dropImg=true;setPrev(null)});
+
+function openForm(i=null){
+  editing=i;newImg=null;dropImg=false;const n=i===null?{published:true}:news[i];
+  $("#fTitle").textContent=i===null?"নতুন খবর আপলোড":"খবর এডিট করুন";
+  $("#saveBtn").textContent=i===null?"আপলোড করুন":"সংরক্ষণ করুন";
+  fillCats(n.cat);E.slug.value=n.slug||"";
+  for(const k of["title","summary","caption","title_en","summary_en","caption_en"])E[k].value=n[k]||"";
+  E.body.value=Array.isArray(n.body)?n.body.join("\n\n"):(n.body||"");
+  E.body_en.value=Array.isArray(n.body_en)?n.body_en.join("\n\n"):(n.body_en||"");
+  E.sname.value=n.source?.name||"";E.surl.value=n.source?.url||"";E.published.checked=n.published!==false;
+  E.ncBn.value=E.ncEn.value="";
+  setPrev(n.image?"../"+n.image:null);
+  $("#back").hidden=i===null;
+  document.querySelector('.tab[data-tab=bn]').click();counts();$("#msg").innerHTML="";show("vForm",i===null?"vForm":"vList");scrollTo(0,0);
+}
+const toList=e=>{e&&e.preventDefault();$("#msg").innerHTML="";renderList();show("vList")};
+$("#back").addEventListener("click",toList);$("#cancel").addEventListener("click",toList);
+function uniq(base,self){let s=base,k=2;while(news.some(n=>n.slug===s&&n!==self))s=`${base}-${k++}`;return s}
+
+F.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const v=k=>E[k].value.trim();
+  const errs=[];
+  let cat=(F.querySelector("input[name=cat]:checked")||{}).value||"";
+  if(!cat)errs.push("বিভাগ বাছাই করুন।");
+  if(cat==="__new"&&(!v("ncBn")||!v("ncEn")))errs.push("নতুন বিভাগের বাংলা ও ইংরেজি নাম দিন।");
+  if(cat==="__new"&&v("ncEn")&&!slugify(v("ncEn")))errs.push("নতুন বিভাগের ইংরেজি নামে ইংরেজি অক্ষর দিন।");
+  if(!v("title")||!v("summary")||!v("body"))errs.push("বাংলা শিরোনাম, সারসংক্ষেপ আর মূল খবর দিন।");
+  const anyEn=v("title_en")||v("summary_en")||v("body_en");
+  if(anyEn&&!(v("title_en")&&v("summary_en")&&v("body_en")))errs.push("English অংশে Title, Summary আর Story তিনটাই দিন, অথবা তিনটাই খালি রাখুন।");
+  if(!v("sname"))errs.push("সূত্রের নাম দিন।");
+  if(!/^https?:\/\//.test(v("surl")))errs.push("সূত্রের লিংক http:// বা https:// দিয়ে শুরু হতে হবে।");
+  if(errs.length)return flash(errs.join(" "),"err");
+
+  const self=editing===null?null:news[editing];
+  const created=self?.created||new Date().toISOString();
+  const slug=uniq(slugify(v("slug"))||self?.slug||"news-"+Date.now().toString(36),self);
+  F.classList.add("busy");
+  try{
+    if(cat==="__new"){
+      let cs=slugify(v("ncEn"));const base=cs;let k=2;while(cats.some(c=>c.slug===cs))cs=`${base}-${k++}`;
+      cats.push({slug:cs,bn:v("ncBn"),en:v("ncEn"),color:E.ncColor.value});
+      await saveCats("নতুন বিভাগ: "+v("ncBn"));cat=cs;
+    }
+    let image=self?.image||"";
+    const oldImage=image;
+    if(newImg){
+      image=`images/${slug}-${Date.now().toString(36)}.${newImg.ext}`;
+      const bytes=new Uint8Array(await newImg.blob.arrayBuffer());
+      delete sha[image];await put(image,b64bytes(bytes),"ছবি: "+slug);
+    }else if(dropImg)image="";
+    const data={slug,title:v("title"),cat,summary:v("summary"),body:paras(E.body.value),
+      title_en:v("title_en"),summary_en:v("summary_en"),body_en:anyEn?paras(E.body_en.value):[],
+      image,caption:v("caption"),caption_en:v("caption_en"),
+      source:{name:v("sname"),url:v("surl")},published:E.published.checked,created,updated:new Date().toISOString()};
+    if(self)Object.assign(self,data);else news.push(data);
+    await saveNews((self?"এডিট: ":"নতুন খবর: ")+data.title);
+    if(oldImage&&oldImage!==image)await del(oldImage,"পুরোনো ছবি মুছে ফেলা: "+slug);
+    renderList();show("vList");
+    flash((data.published?"খবর সংরক্ষিত হয়েছে।":"খসড়া হিসেবে রাখা হয়েছে।")+" সাইটে আসতে ১–২ মিনিট লাগবে।");
+  }catch(err){
+    flash(err.message,"err");
+    try{await load()}catch(_){}
+    if(self){editing=news.findIndex(n=>n.created===created);if(editing<0)editing=null}
+    fillCats(cat==="__new"?"":cat);
+  }finally{F.classList.remove("busy")}
+});
+
+// ---- বিভাগ ব্যবস্থাপনা ----
+let catEditing=null;const picked=new Set();
+for(const b of document.querySelectorAll("#mainNav [data-go]"))b.addEventListener("click",()=>{$("#msg").innerHTML="";const g=b.dataset.go;
+  if(g==="vForm")return openForm();
+  if(g==="vCats")renderCats();else if(g==="vDel")renderDel();else renderList();show(g)});
+const CF=$("#catForm"),CE=CF.elements;
+function renderCats(){
+  const cnt=s=>news.filter(n=>n.cat===s).length;
+  for(const sl of[...picked])if(!cats.some(c=>c.slug===sl))picked.delete(sl);
+  $("#cstats").textContent=`মোট ${bn(cats.length)}টি বিভাগ`;
+  $("#clist").innerHTML=cats.map((c,i)=>`
+  <li style="--c:${esc(c.color)}" class="${picked.has(c.slug)?"sel":""}">
+    <div class="ainfo cpick">
+      <input type="checkbox" data-pick="${esc(c.slug)}" ${picked.has(c.slug)?"checked":""} aria-label="বাছাই: ${esc(c.bn)}">
+      <div>
+      <a class="atitle" href="#" data-cedit="${i}"><span class="sw"></span>${esc(c.bn)} · <span lang="en">${esc(c.en)}</span></a>
+      <p>${bn(cnt(c.slug))}টি খবর · লিংক: category/${esc(c.slug)}.html</p>
+      <div class="movebox" data-move="${i}" hidden></div>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="mini" data-cedit="${i}">এডিট</button>
+      <button class="mini red" data-cdel="${i}">মুছুন</button>
+    </div>
+  </li>`).join("")||'<li class="none">কোনো বিভাগ নেই।</li>';
+  updBulk();
+}
+function updBulk(){
+  const n=picked.size,used=news.filter(x=>picked.has(x.cat)).length,rest=cats.filter(c=>!picked.has(c.slug));
+  $("#bulkActs").hidden=!n;$("#selAll").checked=n>0&&n===cats.length;$("#selAll").indeterminate=n>0&&n<cats.length;
+  $("#selCount").textContent=`${bn(n)}টি বাছাই করা${used?` · এতে ${bn(used)}টি খবর`:""}`;
+  $("#bulkMove").hidden=!used||!rest.length;
+  const cur=$("#bulkTo").value;
+  $("#bulkTo").innerHTML=rest.map(c=>`<option value="${esc(c.slug)}" ${c.slug===cur?"selected":""}>${esc(c.bn)}</option>`).join("");
+  const b=$("#bulkDel");delete b.dataset.sure;b.textContent="নির্বাচিত বিভাগ মুছুন";
+}
+$("#clist").addEventListener("change",e=>{const c=e.target.closest("[data-pick]");if(!c)return;
+  c.checked?picked.add(c.dataset.pick):picked.delete(c.dataset.pick);c.closest("li").classList.toggle("sel",c.checked);updBulk()});
+$("#selAll").addEventListener("change",e=>{picked.clear();if(e.target.checked)cats.forEach(c=>picked.add(c.slug));renderCats()});
+$("#bulkDel").addEventListener("click",async()=>{
+  const b=$("#bulkDel"),sel=cats.filter(c=>picked.has(c.slug)),used=news.filter(x=>picked.has(x.cat));
+  if(!sel.length)return;
+  if(used.length&&sel.length===cats.length)return flash("সব বিভাগ মুছলে খবরগুলো রাখার জায়গা থাকবে না। অন্তত একটা বিভাগ রেখে দিন।","err");
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`নিশ্চিত? ${bn(sel.length)}টি বিভাগ মুছবে — আবার চাপুন`;setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent="নির্বাচিত বিভাগ মুছুন"}},5000);return}
+  const to=used.length?$("#bulkTo").value:null;
+  document.body.classList.add("busy");
+  try{
+    if(to){used.forEach(n=>n.cat=to);await saveNews(`${bn(used.length)}টি খবর "${catOf(to).bn}" বিভাগে সরানো`)}
+    for(const c of sel)cats.splice(cats.indexOf(c),1);
+    await saveCats("বিভাগ মুছে ফেলা: "+sel.map(c=>c.bn).join(", "));
+    picked.clear();renderCats();
+    flash(`${bn(sel.length)}টি বিভাগ মুছে ফেলা হয়েছে।`+(to?` এদের খবরগুলো "${catOf(to).bn}"-এ সরানো হয়েছে।`:"")+" সাইটে আসতে ১–২ মিনিট লাগবে।");
+  }catch(err){flash(err.message,"err");try{await load()}catch(_){}renderCats()}
+  finally{document.body.classList.remove("busy")}
+});
+function openCat(i=null){
+  catEditing=i;const c=i===null?{bn:"",en:"",color:"#2f9e44"}:cats[i];
+  $("#catFormTitle").textContent=i===null?"নতুন বিভাগ":"বিভাগ এডিট করুন";
+  CE.cbn.value=c.bn;CE.cen.value=c.en;CE.ccolor.value=/^#[0-9a-f]{6}$/i.test(c.color)?c.color:"#2f9e44";
+  CF.hidden=false;CE.cbn.focus();
+}
+$("#newCatBtn").addEventListener("click",()=>openCat());
+$("#catCancel").addEventListener("click",()=>{CF.hidden=true});
+CF.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const b=CE.cbn.value.trim(),en=CE.cen.value.trim();
+  if(!b||!en)return flash("বিভাগের বাংলা ও ইংরেজি নাম দিন।","err");
+  if(!slugify(en))return flash("ইংরেজি নামে ইংরেজি অক্ষর দিন।","err");
+  if(cats.some((c,i)=>i!==catEditing&&(c.bn===b||c.en.toLowerCase()===en.toLowerCase())))return flash("এই নামে বিভাগ আগেই আছে।","err");
+  CF.classList.add("busy");
+  try{
+    if(catEditing===null){let cs=slugify(en);const base=cs;let k=2;while(cats.some(c=>c.slug===cs))cs=`${base}-${k++}`;
+      cats.push({slug:cs,bn:b,en,color:CE.ccolor.value});}
+    else Object.assign(cats[catEditing],{bn:b,en,color:CE.ccolor.value});
+    await saveCats((catEditing===null?"নতুন বিভাগ: ":"বিভাগ এডিট: ")+b);
+    CF.hidden=true;renderCats();flash("বিভাগ সংরক্ষিত হয়েছে। সাইটে আসতে ১–২ মিনিট লাগবে।");
+  }catch(err){flash(err.message,"err");try{await load()}catch(_){}renderCats()}
+  finally{CF.classList.remove("busy")}
+});
+$("#clist").addEventListener("click",async e=>{
+  const t=e.target.closest("[data-cedit],[data-cdel],[data-cmove],[data-ccancel]");if(!t)return;e.preventDefault();
+  if(t.dataset.cedit)return openCat(+t.dataset.cedit);
+  if(t.dataset.ccancel){t.closest(".movebox").hidden=true;return}
+  const i=+(t.dataset.cdel??t.dataset.cmove),c=cats[i],used=news.filter(n=>n.cat===c.slug);
+  if(t.dataset.cdel!==undefined&&used.length){
+    const box=$(`[data-move="${i}"]`),others=cats.filter(x=>x!==c);
+    if(!others.length)return flash("অন্য কোনো বিভাগ নেই, তাই এই বিভাগের খবর সরানো যাচ্ছে না। আগে নতুন বিভাগ বানান।","err");
+    box.innerHTML=`এর ${bn(used.length)}টি খবর সরান:
+      <select aria-label="নতুন বিভাগ">${others.map(o=>`<option value="${esc(o.slug)}">${esc(o.bn)}</option>`).join("")}</select>
+      <button class="mini red" data-cmove="${i}">সরিয়ে মুছুন</button><button class="mini" data-ccancel="1">বাতিল</button>`;
+    box.hidden=false;return;
+  }
+  if(t.dataset.cdel!==undefined&&!t.dataset.sure){t.dataset.sure=1;t.textContent="নিশ্চিত? আবার চাপুন";setTimeout(()=>{delete t.dataset.sure;t.textContent="মুছুন"},4000);return}
+  const to=t.dataset.cmove!==undefined?t.closest(".movebox").querySelector("select").value:null;
+  document.body.classList.add("busy");
+  try{
+    if(to){used.forEach(n=>n.cat=to);await saveNews(`বিভাগ বদল: ${c.bn} → ${catOf(to).bn}`)}
+    cats.splice(cats.indexOf(c),1);await saveCats("বিভাগ মুছে ফেলা: "+c.bn);
+    renderCats();flash(`"${c.bn}" বিভাগ মুছে ফেলা হয়েছে।`+(to?` এর খবরগুলো "${catOf(to).bn}"-এ সরানো হয়েছে।`:"")+" সাইটে আসতে ১–২ মিনিট লাগবে।");
+  }catch(err){flash(err.message,"err");try{await load()}catch(_){}renderCats()}
+  finally{document.body.classList.remove("busy")}
+});
+
+// ---- শুরু ----
+if(cfg){$("#fOwner").value=cfg.owner;$("#fRepo").value=cfg.repo;$("#fBranch").value=cfg.branch;
+  load().then(()=>{renderList();show("vList")}).catch(err=>{flash(err.message,"err");show("vLogin")});}
+else show("vLogin");
+}
+</script>
+</body>
+</html>

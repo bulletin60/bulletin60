@@ -1,0 +1,14 @@
+[
+ {"slug":"national","bn":"জাতীয়","en":"National","color":"#e63946"},
+ {"slug":"politics","bn":"রাজনীতি","en":"Politics","color":"#c2255c"},
+ {"slug":"economy","bn":"অর্থনীতি","en":"Economy","color":"#0f9d8a"},
+ {"slug":"law-court","bn":"আইন-আদালত","en":"Law & Courts","color":"#3b5bdb"},
+ {"slug":"international","bn":"আন্তর্জাতিক","en":"International","color":"#1c7ed6"},
+ {"slug":"sports","bn":"খেলা","en":"Sports","color":"#2f9e44"},
+ {"slug":"technology","bn":"প্রযুক্তি","en":"Technology","color":"#f76707"},
+ {"slug":"education","bn":"শিক্ষা","en":"Education","color":"#d6336c"},
+ {"slug":"entertainment","bn":"বিনোদন","en":"Entertainment","color":"#ae3ec9"},
+ {"slug":"jobs","bn":"চাকরি","en":"Jobs","color":"#0c8599"},
+ {"slug":"health","bn":"স্বাস্থ্য","en":"Health","color":"#2b8a3e"},
+ {"slug":"country","bn":"সারাদেশ","en":"Country","color":"#e8590c"}
+]
